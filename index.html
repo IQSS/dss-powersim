@@ -8,7 +8,7 @@
 
 <meta name="author" content="Steve Worthington">
 <meta name="author" content="Dan Yuan">
-<meta name="dcterms.date" content="2026-12-05">
+<meta name="dcterms.date" content="2026-12-13">
 <meta name="description" content="A quick-start guide to simulation-based power analysis for mixed effects models, in R, Python, and Stata">
 
 <title>Simulation-Based Power Analysis</title>
@@ -49,9 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-29518f4377f01f4fdcc517c7b887e5fd.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-e77b63abed169397177b6ecc3e56d1c5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-f1a6c6baba3335b5b7375df48fe7be5a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-e77b63abed169397177b6ecc3e56d1c5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-70f25e05b00a08a9327fbaae2607e0bb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-0e6ecb0cf56e88e6ac9057582ac0ad9b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-70f25e05b00a08a9327fbaae2607e0bb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -448,7 +448,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 5, 2026</p>
+      <p class="date">December 13, 2026</p>
     </div>
   </div>
   
@@ -465,6 +465,170 @@ ul.task-list li input[type="checkbox"] {
 <p>This tutorial is designed to be a quick-start guide for conducting simulation-based power analyses in R, Python, and Stata. We focus particularly on power for mixed effects models, but the principles employed can be repurposed for any model and study design. The tutorial is suitable for anyone with an intermediate understanding of mixed effects models and coding in either R, Python, or Stata.</p>
 <p>While high-level packages exist in some of these languages for conducting simulation-based power analysis (e.g., the R packages <a href="https://cran.r-project.org/web/packages/simr/vignettes/fromscratch.html"><code>{simr}</code></a> and <a href="https://cran.r-project.org/web/packages/simglm/vignettes/tidy_simulation.html"><code>{simglm}</code></a>), such packages abstract away the details of conducting simulations and thus are best used after gaining an understanding of the power simulation process. In addition, rolling your own simulations from scratch provides much more flexibility to tackle different study designs and models - and it’s fun!</p>
 <p>Suggestions and feedback are welcome: use the Request help button at the top of the page.</p>
+<style>
+.power-hero {
+  --paper:#f8f4ed; --ink:#312e2b; --accent:#97442f; --badge:#783725;
+  --border:#ad9982; --die:#356687; --edge:#203e55; --pip:white;
+  container-type:inline-size; margin:2rem 0; padding:clamp(16px,3vw,32px);
+  border:1px solid var(--border); border-radius:12px; background:var(--paper); color:var(--ink);
+}
+.quarto-dark .power-hero {
+  --paper:#292722; --ink:#f2e9dc; --accent:#ffae8e; --badge:#843d2c;
+  --border:#88796b; --die:#91bedb; --edge:#c6dfef; --pip:#172e40;
+}
+.power-hero #power-question {font:600 4.4cqi/1.2 var(--dss-heading-font), Georgia, serif; color:var(--ink); margin:0 0 1.2rem; border:0; padding:0}
+.power-hero .row {display:grid; grid-template-columns:1fr 1.2fr 1fr; align-items:center; gap:4%; margin:0}
+.power-hero .row > div {width:auto; padding:0}
+.power-hero svg {display:block; width:100%; color:var(--accent)}
+.power-hero .dice {max-width:190px}
+.power-hero .grid {max-width:230px}
+.power-hero .callout {background:var(--badge);color:white;border-radius:6px;padding:8px 12px;font:650 1rem/1.2 var(--bs-body-font-family)}
+.power-hero .number {font:normal clamp(48px,10cqi,84px)/1 Georgia,serif;color:var(--accent)}
+.power-hero strong {display:block;margin:.4rem 0}
+.power-hero p {font-size:1rem;line-height:1.4;margin:0;color:var(--ink)}
+@container (max-width: 510px) {
+  .power-hero .row {grid-template-columns:1fr;gap:1rem}
+  .power-hero .study {width:min(100%,220px);justify-self:center}
+  .power-hero .dice {max-width:140px}
+}
+</style>
+<figure class="power-hero figure" aria-labelledby="power-question">
+<h2 id="power-question" class="anchored">How often does the test detect the effect?</h2>
+<div class="row">
+<div>
+<svg class="dice" viewbox="0 0 135 84" aria-hidden="true">
+<g transform="translate(15 23) rotate(-19 23 23)">
+<rect width="46" height="46" rx="8" fill="var(--die)" stroke="var(--edge)" stroke-width="2"></rect>
+<circle cx="12" cy="12" r="3.4" fill="var(--pip)"></circle>
+<circle cx="34" cy="12" r="3.4" fill="var(--pip)"></circle>
+<circle cx="23" cy="23" r="3.4" fill="var(--pip)"></circle>
+<circle cx="12" cy="34" r="3.4" fill="var(--pip)"></circle>
+<circle cx="34" cy="34" r="3.4" fill="var(--pip)"></circle>
+</g>
+<g transform="translate(72 10) rotate(14 23 23)">
+<rect width="46" height="46" rx="8" fill="var(--die)" stroke="var(--edge)" stroke-width="2"></rect>
+<circle cx="12" cy="12" r="3.4" fill="var(--pip)"></circle>
+<circle cx="23" cy="23" r="3.4" fill="var(--pip)"></circle>
+<circle cx="34" cy="34" r="3.4" fill="var(--pip)"></circle>
+</g>
+</svg>
+<strong>Simulate 100 studies</strong>
+<p class="muted">Same design and assumed effect. Generate fresh data and repeat the test 100 times.</p>
+</div>
+<div class="study">
+<div class="callout">One study detected the effect</div>
+<svg class="grid" viewbox="0 0 160 177" role="img" aria-label="Each dot is one simulated study. 82 filled dots detected the effect and 18 open dots did not.">
+<circle cx="12" cy="28" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="27" cy="28" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="42" cy="28" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="57" cy="28" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="72" cy="28" r="4.4" fill="none" stroke="currentColor"></circle>
+<circle cx="87" cy="28" r="4.4" fill="none" stroke="currentColor"></circle>
+<circle cx="102" cy="28" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="117" cy="28" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="132" cy="28" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="147" cy="28" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="12" cy="43" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="27" cy="43" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="42" cy="43" r="4.4" fill="none" stroke="currentColor"></circle>
+<circle cx="57" cy="43" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="72" cy="43" r="4.4" fill="none" stroke="currentColor"></circle>
+<circle cx="87" cy="43" r="4.4" fill="none" stroke="currentColor"></circle>
+<circle cx="102" cy="43" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="117" cy="43" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="132" cy="43" r="4.4" fill="none" stroke="currentColor"></circle>
+<circle cx="147" cy="43" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="12" cy="58" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="27" cy="58" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="42" cy="58" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="57" cy="58" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="72" cy="58" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="87" cy="58" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="102" cy="58" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="117" cy="58" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="132" cy="58" r="4.4" fill="none" stroke="currentColor"></circle>
+<circle cx="147" cy="58" r="4.4" fill="none" stroke="currentColor"></circle>
+<circle cx="12" cy="73" r="4.4" fill="none" stroke="currentColor"></circle>
+<circle cx="27" cy="73" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="42" cy="73" r="4.4" fill="none" stroke="currentColor"></circle>
+<circle cx="57" cy="73" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="72" cy="73" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="87" cy="73" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="102" cy="73" r="4.4" fill="none" stroke="currentColor"></circle>
+<circle cx="117" cy="73" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="132" cy="73" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="147" cy="73" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="12" cy="88" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="27" cy="88" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="42" cy="88" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="57" cy="88" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="72" cy="88" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="87" cy="88" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="102" cy="88" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="117" cy="88" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="132" cy="88" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="147" cy="88" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="12" cy="103" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="27" cy="103" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="42" cy="103" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="57" cy="103" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="72" cy="103" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="87" cy="103" r="4.4" fill="none" stroke="currentColor"></circle>
+<circle cx="102" cy="103" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="117" cy="103" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="132" cy="103" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="147" cy="103" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="12" cy="118" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="27" cy="118" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="42" cy="118" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="57" cy="118" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="72" cy="118" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="87" cy="118" r="4.4" fill="none" stroke="currentColor"></circle>
+<circle cx="102" cy="118" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="117" cy="118" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="132" cy="118" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="147" cy="118" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="12" cy="133" r="4.4" fill="none" stroke="currentColor"></circle>
+<circle cx="27" cy="133" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="42" cy="133" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="57" cy="133" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="72" cy="133" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="87" cy="133" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="102" cy="133" r="4.4" fill="none" stroke="currentColor"></circle>
+<circle cx="117" cy="133" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="132" cy="133" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="147" cy="133" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="12" cy="148" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="27" cy="148" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="42" cy="148" r="4.4" fill="none" stroke="currentColor"></circle>
+<circle cx="57" cy="148" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="72" cy="148" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="87" cy="148" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="102" cy="148" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="117" cy="148" r="4.4" fill="none" stroke="currentColor"></circle>
+<circle cx="132" cy="148" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="147" cy="148" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="12" cy="163" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="27" cy="163" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="42" cy="163" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="57" cy="163" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="72" cy="163" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="87" cy="163" r="4.4" fill="none" stroke="currentColor"></circle>
+<circle cx="102" cy="163" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="117" cy="163" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="132" cy="163" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="147" cy="163" r="4.4" fill="currentColor" stroke="currentColor"></circle>
+<circle cx="12" cy="28" r="9" fill="none" stroke="currentColor" stroke-width="2.5"></circle>
+<path d="M12 18 V1" stroke="currentColor" stroke-width="2.5"></path>
+</svg>
+</div>
+<div>
+<div class="number">82%</div>
+<strong>Estimated power</strong>
+<p class="muted">In this example, the test detected the effect in 82 of 100 studies.</p>
+</div>
+</div>
+</figure>
 <section id="table-of-contents" class="level3">
 <h3 class="anchored" data-anchor-id="table-of-contents">Table of Contents</h3>
 <ol type="1">
