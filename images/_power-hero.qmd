@@ -1,0 +1,166 @@
+```{=html}
+<style>
+.power-hero {
+  --paper:#f8f4ed; --ink:#312e2b; --accent:#97442f; --badge:#783725;
+  --border:#ad9982; --die:#356687; --edge:#203e55; --pip:white;
+  container-type:inline-size; margin:2rem 0; padding:clamp(16px,3vw,32px);
+  border:1px solid var(--border); border-radius:12px; background:var(--paper); color:var(--ink);
+}
+.quarto-dark .power-hero {
+  --paper:#292722; --ink:#f2e9dc; --accent:#ffae8e; --badge:#843d2c;
+  --border:#88796b; --die:#91bedb; --edge:#c6dfef; --pip:#172e40;
+}
+.power-hero #power-question {font:600 4.4cqi/1.2 var(--dss-heading-font), Georgia, serif; color:var(--ink); margin:0 0 1.2rem; border:0; padding:0}
+.power-hero .row {display:grid; grid-template-columns:1fr 1.2fr 1fr; align-items:center; gap:4%; margin:0}
+.power-hero .row > div {width:auto; padding:0}
+.power-hero svg {display:block; width:100%; color:var(--accent)}
+.power-hero .dice {max-width:190px}
+.power-hero .grid {max-width:230px}
+.power-hero .callout {background:var(--badge);color:white;border-radius:6px;padding:8px 12px;font:650 1rem/1.2 var(--bs-body-font-family)}
+.power-hero .number {font:normal clamp(48px,10cqi,84px)/1 Georgia,serif;color:var(--accent)}
+.power-hero strong {display:block;margin:.4rem 0}
+.power-hero p {font-size:1rem;line-height:1.4;margin:0;color:var(--ink)}
+@container (max-width: 510px) {
+  .power-hero .row {grid-template-columns:1fr;gap:1rem}
+  .power-hero .study {width:min(100%,220px);justify-self:center}
+  .power-hero .dice {max-width:140px}
+}
+</style>
+<figure class="power-hero" aria-labelledby="power-question">
+<h2 id="power-question">How often does the test detect the effect?</h2>
+<div class="row">
+<div>
+<svg class="dice" viewBox="0 0 135 84" aria-hidden="true">
+<g transform="translate(15 23) rotate(-19 23 23)">
+<rect width="46" height="46" rx="8" fill="var(--die)" stroke="var(--edge)" stroke-width="2"/>
+<circle cx="12" cy="12" r="3.4" fill="var(--pip)"/>
+<circle cx="34" cy="12" r="3.4" fill="var(--pip)"/>
+<circle cx="23" cy="23" r="3.4" fill="var(--pip)"/>
+<circle cx="12" cy="34" r="3.4" fill="var(--pip)"/>
+<circle cx="34" cy="34" r="3.4" fill="var(--pip)"/>
+</g>
+<g transform="translate(72 10) rotate(14 23 23)">
+<rect width="46" height="46" rx="8" fill="var(--die)" stroke="var(--edge)" stroke-width="2"/>
+<circle cx="12" cy="12" r="3.4" fill="var(--pip)"/>
+<circle cx="23" cy="23" r="3.4" fill="var(--pip)"/>
+<circle cx="34" cy="34" r="3.4" fill="var(--pip)"/>
+</g>
+</svg>
+<strong>Simulate 100 studies</strong>
+<p class="muted">Same design and assumed effect. Generate fresh data and repeat the test 100 times.</p>
+</div>
+<div class="study">
+<div class="callout">One study detected the effect</div>
+<svg class="grid" viewBox="0 0 160 177" role="img" aria-label="Each dot is one simulated study. 82 filled dots detected the effect and 18 open dots did not.">
+<circle cx="12" cy="28" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="27" cy="28" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="42" cy="28" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="57" cy="28" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="72" cy="28" r="4.4" fill="none" stroke="currentColor"/>
+<circle cx="87" cy="28" r="4.4" fill="none" stroke="currentColor"/>
+<circle cx="102" cy="28" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="117" cy="28" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="132" cy="28" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="147" cy="28" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="12" cy="43" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="27" cy="43" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="42" cy="43" r="4.4" fill="none" stroke="currentColor"/>
+<circle cx="57" cy="43" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="72" cy="43" r="4.4" fill="none" stroke="currentColor"/>
+<circle cx="87" cy="43" r="4.4" fill="none" stroke="currentColor"/>
+<circle cx="102" cy="43" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="117" cy="43" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="132" cy="43" r="4.4" fill="none" stroke="currentColor"/>
+<circle cx="147" cy="43" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="12" cy="58" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="27" cy="58" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="42" cy="58" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="57" cy="58" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="72" cy="58" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="87" cy="58" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="102" cy="58" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="117" cy="58" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="132" cy="58" r="4.4" fill="none" stroke="currentColor"/>
+<circle cx="147" cy="58" r="4.4" fill="none" stroke="currentColor"/>
+<circle cx="12" cy="73" r="4.4" fill="none" stroke="currentColor"/>
+<circle cx="27" cy="73" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="42" cy="73" r="4.4" fill="none" stroke="currentColor"/>
+<circle cx="57" cy="73" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="72" cy="73" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="87" cy="73" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="102" cy="73" r="4.4" fill="none" stroke="currentColor"/>
+<circle cx="117" cy="73" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="132" cy="73" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="147" cy="73" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="12" cy="88" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="27" cy="88" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="42" cy="88" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="57" cy="88" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="72" cy="88" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="87" cy="88" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="102" cy="88" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="117" cy="88" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="132" cy="88" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="147" cy="88" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="12" cy="103" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="27" cy="103" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="42" cy="103" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="57" cy="103" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="72" cy="103" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="87" cy="103" r="4.4" fill="none" stroke="currentColor"/>
+<circle cx="102" cy="103" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="117" cy="103" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="132" cy="103" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="147" cy="103" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="12" cy="118" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="27" cy="118" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="42" cy="118" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="57" cy="118" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="72" cy="118" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="87" cy="118" r="4.4" fill="none" stroke="currentColor"/>
+<circle cx="102" cy="118" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="117" cy="118" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="132" cy="118" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="147" cy="118" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="12" cy="133" r="4.4" fill="none" stroke="currentColor"/>
+<circle cx="27" cy="133" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="42" cy="133" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="57" cy="133" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="72" cy="133" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="87" cy="133" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="102" cy="133" r="4.4" fill="none" stroke="currentColor"/>
+<circle cx="117" cy="133" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="132" cy="133" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="147" cy="133" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="12" cy="148" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="27" cy="148" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="42" cy="148" r="4.4" fill="none" stroke="currentColor"/>
+<circle cx="57" cy="148" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="72" cy="148" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="87" cy="148" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="102" cy="148" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="117" cy="148" r="4.4" fill="none" stroke="currentColor"/>
+<circle cx="132" cy="148" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="147" cy="148" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="12" cy="163" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="27" cy="163" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="42" cy="163" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="57" cy="163" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="72" cy="163" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="87" cy="163" r="4.4" fill="none" stroke="currentColor"/>
+<circle cx="102" cy="163" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="117" cy="163" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="132" cy="163" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="147" cy="163" r="4.4" fill="currentColor" stroke="currentColor"/>
+<circle cx="12" cy="28" r="9" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<path d="M12 18 V1" stroke="currentColor" stroke-width="2.5"/>
+</svg>
+</div>
+<div>
+<div class="number">82%</div>
+<strong>Estimated power</strong>
+<p class="muted">In this example, the test detected the effect in 82 of 100 studies.</p>
+</div>
+</div>
+</figure>
+```
