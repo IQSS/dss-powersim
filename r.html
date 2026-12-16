@@ -112,7 +112,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 <script>
-(() => {
+document.addEventListener("DOMContentLoaded", () => {
   const tracker = document.querySelector("script[data-goatcounter]");
   if (!tracker) return;
   const site = new URL(tracker.dataset.goatcounter).hostname.split(".")[0];
@@ -152,7 +152,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
   if (window.goatcounter?.count) ready();
   else tracker.addEventListener("load", ready, {once: true});
-})();
+}, {once: true});
 </script>
 <meta name="theme-color" content="#3C72B4">
 <meta name="google-site-verification" content="yQHSXWQVwOPIg4wRh9A8zusoTpcfgW05SWdbVN0rF-s">
