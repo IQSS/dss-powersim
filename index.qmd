@@ -29,4 +29,4 @@ Suggestions and feedback are welcome: use the Request help button at the top of 
 
 ### Contributors
 
-A collaborative effort from the [Data Science Services](https://www.iq.harvard.edu/data-science-services) team at the Institute for Quantitative Social Science, Harvard University, with feedback from Jinjie Liu and Noah Greifer.
+A collaborative effort from the [Data Science Services](https://www.iq.harvard.edu/research-resources/data-science-services/) team at the Institute for Quantitative Social Science, Harvard University, with feedback from Jinjie Liu and Noah Greifer.
